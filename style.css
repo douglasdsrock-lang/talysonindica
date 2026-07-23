@@ -1,0 +1,885 @@
+/* ==========================================================================
+   DESIGN SYSTEM & VARIABLES
+   ========================================================================== */
+:root {
+    /* Color Palette */
+    --bg-dark: #07080f;
+    --card-bg: rgba(255, 255, 255, 0.03);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --card-border-hover: rgba(71, 250, 23, 0.35);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    
+    /* Branding Gradients */
+    --primary-grad: linear-gradient(135deg, #47fa17 0%, #10b981 100%);
+    --btn-grad: linear-gradient(135deg, #47fa17 0%, #3cd612 100%);
+    --btn-grad-hover: linear-gradient(135deg, #5dfb33 0%, #47fa17 100%);
+    --accent-glow: rgba(71, 250, 23, 0.2);
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-fast: all 0.15s ease;
+}
+
+/* ==========================================================================
+   BASE STYLES
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    line-height: 1.5;
+}
+
+/* Background Glowing Orbs */
+.bg-glow {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    filter: blur(120px);
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.4;
+}
+
+.bg-glow-1 {
+    top: 5%;
+    left: -100px;
+    background: #47fa17;
+}
+
+.bg-glow-2 {
+    top: 40%;
+    right: -150px;
+    background: #10b981;
+}
+
+/* Scrollbar Customization */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* ==========================================================================
+   CONTAINER & LAYOUT
+   ========================================================================== */
+.container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 40px 20px 80px 20px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* ==========================================================================
+   HEADER / PROFILE SECTION
+   ========================================================================== */
+.profile-header {
+    text-align: center;
+    margin-bottom: 35px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: fadeInDown 0.8s ease;
+}
+
+.avatar-wrapper {
+    position: relative;
+    width: 110px;
+    height: 110px;
+    margin-bottom: 20px;
+    cursor: pointer;
+}
+
+.profile-avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid rgba(255, 255, 255, 0.1);
+    background-color: #161722;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    position: relative;
+    z-index: 2;
+    transition: var(--transition-smooth);
+}
+
+.avatar-ring {
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    border-radius: 50%;
+    background: var(--primary-grad);
+    z-index: 1;
+    animation: rotateRing 8s linear infinite;
+    opacity: 0.8;
+    transition: var(--transition-smooth);
+}
+
+/* Pulsing outer glow ring */
+.avatar-ring::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 50%;
+    background: var(--primary-grad);
+    z-index: -1;
+    opacity: 0.6;
+    animation: ringPulse 2.5s cubic-bezier(0.25, 0, 0.3, 1) infinite;
+}
+
+/* Interactive Hover Actions */
+.avatar-wrapper:hover .profile-avatar {
+    transform: scale(1.05);
+    border-color: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+}
+
+.avatar-wrapper:hover .avatar-ring {
+    animation-duration: 3s; /* Spins faster on hover */
+    opacity: 1;
+    filter: drop-shadow(0 0 12px rgba(71, 250, 23, 0.6));
+}
+
+.avatar-wrapper:hover .avatar-ring::after {
+    animation-duration: 1.2s; /* Pulse speeds up on hover */
+}
+
+.profile-name {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+    background: var(--primary-grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.5px;
+}
+
+.profile-handle {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+    margin-bottom: 16px;
+    letter-spacing: 0.5px;
+}
+
+.profile-bio {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    max-width: 480px;
+    margin: 0 auto 24px auto;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+/* Header Actions Row (Stats + Telegram) */
+.header-actions {
+    display: flex;
+    align-items: stretch; /* Stretch children to have equal height */
+    justify-content: center;
+    gap: 12px;
+    margin-top: 5px;
+    width: 100%;
+}
+
+/* Profile Stats */
+.stats-row {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 10px 24px;
+    backdrop-filter: blur(8px);
+    gap: 20px;
+}
+
+/* Telegram Button */
+.telegram-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: linear-gradient(135deg, rgba(36, 161, 222, 0.1) 0%, rgba(0, 136, 204, 0.2) 100%);
+    color: #ffffff;
+    text-decoration: none;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    border-radius: 16px;
+    padding: 11px 26px;
+    box-shadow: 
+        0 4px 30px rgba(0, 0, 0, 0.3),
+        inset 0 1px 1px rgba(255, 255, 255, 0.1),
+        0 0 20px rgba(36, 161, 222, 0.15);
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    border: 1.5px solid rgba(0, 242, 254, 0.35);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    white-space: nowrap;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 0.3px;
+}
+
+/* Shimmer Light Reflection Effect */
+.telegram-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -150%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.2),
+        transparent
+    );
+    transform: skewX(-20deg);
+    transition: all 0.75s ease;
+}
+
+.telegram-btn:hover::before {
+    left: 150%;
+}
+
+.telegram-btn:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(135deg, #00f2fe 0%, #0072ff 100%);
+    color: #07080f; /* High contrast text on hover */
+    border-color: #00f2fe;
+    box-shadow: 
+        0 8px 30px rgba(0, 242, 254, 0.45), 
+        0 0 15px rgba(0, 114, 255, 0.3);
+}
+
+.telegram-btn:active {
+    transform: translateY(-1px);
+}
+
+.telegram-icon {
+    flex-shrink: 0;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), color 0.4s ease;
+    color: #24A1DE;
+}
+
+.telegram-btn:hover .telegram-icon {
+    transform: translate(2px, -2px) rotate(-15deg) scale(1.1);
+    color: #07080f; /* Changes icon color to match dark text on hover */
+}
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.stat-value {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.stat-divider {
+    width: 1px;
+    height: 24px;
+    background: var(--card-border);
+}
+
+/* ==========================================================================
+   SEARCH BAR SECTION
+   ========================================================================== */
+.search-section {
+    margin-bottom: 30px;
+    animation: fadeIn 1s ease 0.2s both;
+}
+
+.search-container-glass {
+    position: relative;
+    width: 100%;
+    height: 58px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    backdrop-filter: blur(12px);
+    transition: var(--transition-smooth);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.search-container-glass:focus-within {
+    border-color: rgba(71, 250, 23, 0.6);
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 0 20px rgba(71, 250, 23, 0.2), 0 4px 30px rgba(0, 0, 0, 0.2);
+    transform: translateY(-1px);
+}
+
+.search-icon {
+    color: var(--text-secondary);
+    width: 20px;
+    height: 20px;
+    margin-right: 14px;
+    flex-shrink: 0;
+    transition: var(--transition-fast);
+}
+
+.search-container-glass:focus-within .search-icon {
+    color: #47fa17;
+}
+
+#search-input {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-primary);
+    font-size: 1rem;
+    font-family: inherit;
+}
+
+#search-input::placeholder {
+    color: var(--text-muted);
+}
+
+.clear-btn {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: var(--transition-fast);
+}
+
+.clear-btn:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.clear-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+.search-results-info {
+    margin-top: 10px;
+    padding-left: 5px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   PRODUCTS GRID & CARDS
+   ========================================================================== */
+.products-section {
+    flex-grow: 1;
+    animation: fadeIn 1s ease 0.4s both;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.product-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    transition: var(--transition-smooth);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--card-border-hover);
+    box-shadow: 0 10px 30px rgba(71, 250, 23, 0.08), 0 1px 3px rgba(71, 250, 23, 0.12);
+}
+
+.product-image-container {
+    width: 100%;
+    aspect-ratio: 1.1 / 1;
+    overflow: hidden;
+    background-color: rgba(255, 255, 255, 0.015);
+    border-bottom: 1px solid var(--card-border);
+    position: relative;
+}
+
+.product-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.product-card:hover .product-img {
+    transform: scale(1.05);
+}
+
+.product-info {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.product-title {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    line-height: 1.4;
+    margin-bottom: 16px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-height: 56px; /* consistent line-clamping */
+}
+
+/* Button Group (CTA + Share) */
+.product-actions {
+    margin-top: auto;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.btn-buy {
+    flex-grow: 1;
+    background: var(--btn-grad);
+    color: var(--bg-dark);
+    border: none;
+    border-radius: 12px;
+    padding: 11px 16px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    box-shadow: 0 4px 12px rgba(71, 250, 23, 0.25);
+}
+
+.btn-buy:hover {
+    background: var(--btn-grad-hover);
+    box-shadow: 0 6px 16px rgba(71, 250, 23, 0.45);
+    transform: translateY(-1px);
+}
+
+.btn-buy svg {
+    width: 15px;
+    height: 15px;
+}
+
+.btn-share {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--text-secondary);
+    transition: var(--transition-fast);
+    flex-shrink: 0;
+}
+
+.btn-share:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.btn-share svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* ==========================================================================
+   LOADING SKELETONS & EMPTY STATE
+   ========================================================================== */
+.skeleton-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.skeleton-img {
+    width: 100%;
+    aspect-ratio: 1.1 / 1;
+    background: linear-gradient(90deg, rgba(255,255,255,0.02) 25%, rgba(255,255,255,0.06) 50%, rgba(255,255,255,0.02) 75%);
+    background-size: 200% 100%;
+    animation: loadingPulse 1.5s infinite;
+}
+
+.skeleton-title {
+    height: 12px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.02) 25%, rgba(255,255,255,0.06) 50%, rgba(255,255,255,0.02) 75%);
+    background-size: 200% 100%;
+    animation: loadingPulse 1.5s infinite;
+    margin: 16px 16px 8px 16px;
+}
+
+.skeleton-title.short {
+    width: 60%;
+    margin-top: 0;
+    margin-bottom: 24px;
+}
+
+.skeleton-btn {
+    height: 38px;
+    border-radius: 12px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.02) 25%, rgba(255,255,255,0.06) 50%, rgba(255,255,255,0.02) 75%);
+    background-size: 200% 100%;
+    animation: loadingPulse 1.5s infinite;
+    margin: auto 16px 16px 16px;
+}
+
+/* Empty Search State */
+.empty-state-container {
+    text-align: center;
+    padding: 60px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    backdrop-filter: blur(8px);
+    animation: fadeIn 0.4s ease;
+}
+
+.empty-state-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--card-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+}
+
+.empty-state-icon svg {
+    width: 28px;
+    height: 28px;
+}
+
+.empty-state-container h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.empty-state-container p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+    max-width: 320px;
+}
+
+.reset-search-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--card-border);
+    color: var(--text-primary);
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.reset-search-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* ==========================================================================
+   TOAST NOTIFICATION
+   ========================================================================== */
+.toast-container {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: rgba(15, 17, 28, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 12px 24px;
+    border-radius: 50px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(12px);
+    z-index: 999;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    pointer-events: none;
+}
+
+.toast-container.show {
+    transform: translateX(-50%) translateY(0);
+}
+
+.toast-message {
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* ==========================================================================
+   FOOTER SECTION
+   ========================================================================== */
+.main-footer {
+    margin-top: 60px;
+    text-align: center;
+    border-top: 1px solid var(--card-border);
+    padding-top: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    animation: fadeIn 1.2s ease 0.6s both;
+}
+
+.social-links {
+    display: flex;
+    gap: 12px;
+}
+
+.social-link-item {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--card-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    transition: var(--transition-smooth);
+    text-decoration: none;
+}
+
+.social-link-item:hover {
+    color: var(--bg-dark);
+    background: var(--primary-grad);
+    border-color: transparent;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(71, 250, 23, 0.25);
+}
+
+.social-link-item svg {
+    width: 18px;
+    height: 18px;
+}
+
+.copyright {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.disclaimer {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    max-width: 420px;
+    line-height: 1.4;
+}
+
+/* ==========================================================================
+   KEYFRAME ANIMATIONS
+   ========================================================================== */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes rotateRing {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes ringPulse {
+    0% {
+        transform: scale(1);
+        opacity: 0.65;
+        filter: blur(2px);
+    }
+    100% {
+        transform: scale(1.25);
+        opacity: 0;
+        filter: blur(8px);
+    }
+}
+
+@keyframes loadingPulse {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* ==========================================================================
+   RESPONSIVE MEDIA QUERIES
+   ========================================================================== */
+@media (max-width: 480px) {
+    .container {
+        padding: 24px 14px 60px 14px;
+    }
+    
+    .profile-header {
+        margin-bottom: 25px;
+    }
+    
+    .profile-name {
+        font-size: 1.6rem;
+    }
+    
+    .profile-bio {
+        font-size: 0.9rem;
+        margin-bottom: 16px;
+    }
+    
+    .header-actions {
+        flex-direction: column;
+        width: 100%;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .stats-row {
+        width: 100%;
+        justify-content: space-around;
+        padding: 8px 16px;
+        gap: 12px;
+        border-radius: 12px;
+    }
+
+    .telegram-btn {
+        width: 100%;
+        border-radius: 12px;
+        padding: 10px 16px;
+        height: 44px;
+    }
+    
+    .stat-value {
+        font-size: 1rem;
+    }
+    
+    .stat-label {
+        font-size: 0.65rem;
+    }
+    
+    .products-grid {
+        gap: 10px;
+    }
+    
+    .product-info {
+        padding: 10px;
+    }
+    
+    .product-title {
+        font-size: 0.8rem;
+        margin-bottom: 10px;
+        min-height: 50px;
+    }
+    
+    .btn-buy {
+        padding: 8px 10px;
+        font-size: 0.75rem;
+        border-radius: 8px;
+    }
+    
+    .btn-share {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+    }
+    
+    .btn-share svg {
+        width: 14px;
+        height: 14px;
+    }
+    
+    .search-container-glass {
+        height: 52px;
+        border-radius: 16px;
+        padding: 0 16px;
+    }
+}

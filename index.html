@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talyson Indica | Achadinhos e Indicações</title>
+    <meta name="description" content="Encontre as melhores indicações de produtos e achadinhos do Talyson. Busque de forma fácil e rápida as ofertas do Mercado Livre.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background glowing orbs for premium dark mode aesthetic -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    
+    <div class="container">
+        <!-- Header / Profile Section -->
+        <header class="profile-header">
+            <div class="avatar-wrapper">
+                <img id="profile-img" src="fotodeperfil.jpg" alt="Talyson Indica Logo" class="profile-avatar">
+                <div class="avatar-ring"></div>
+            </div>
+            
+            <h1 class="profile-name">Talyson Indica</h1>
+            <p class="profile-handle">@talyson.indica</p>
+            <p class="profile-bio">
+                Aqui você encontra os produtos dos meus vídeos com os melhores preços do Brasil! ⚡
+            </p>
+            
+            <!-- Header Actions (Stats & Telegram) -->
+            <div class="header-actions">
+                <!-- Quick Stats -->
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <span class="stat-value">16</span>
+                        <span class="stat-label">Produtos</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-card">
+                        <span class="stat-value">100%</span>
+                        <span class="stat-label">Seguro</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-card">
+                        <span class="stat-value">Hoje</span>
+                        <span class="stat-label">Atualizado</span>
+                    </div>
+                </div>
+
+                <!-- Telegram Group Button -->
+                <a href="https://t.me/talysonindica" target="_blank" rel="noopener noreferrer" class="telegram-btn">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" class="telegram-icon">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15.75-.85 3.96-1.21 5.86-.15.8-.46 1.07-.74 1.1-.61.06-1.07-.4-1.66-.78-.93-.6-1.45-.97-2.35-1.56-1.04-.68-.37-1.05.23-1.67.16-.16 2.87-2.63 2.92-2.85.01-.03.01-.15-.06-.21-.07-.06-.17-.04-.25-.02-.11.02-1.89 1.2-5.34 3.53-.51.35-.97.52-1.37.51-.44-.01-1.3-.25-1.93-.46-.78-.25-1.4-.39-1.35-.83.03-.23.34-.47.95-.71 3.71-1.61 6.19-2.68 7.43-3.19 3.53-1.46 4.26-1.71 4.74-1.72.11 0 .35.03.5.15.13.1.17.24.19.34.02.12.02.26.01.36z"/>
+                    </svg>
+                    <span>Grupo VIP de Ofertas</span>
+                </a>
+            </div>
+        </header>
+
+        <!-- Search Bar Section -->
+        <section class="search-section">
+            <div class="search-container-glass">
+                <i data-lucide="search" class="search-icon"></i>
+                <input type="text" id="search-input" placeholder="O que você está procurando?" autocomplete="off" aria-label="Buscar produtos">
+                <button id="clear-search" class="clear-btn" aria-label="Limpar busca" style="display: none;">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="search-results-info">
+                <span id="result-count">Carregando produtos...</span>
+            </div>
+        </section>
+
+        <!-- Products List Section -->
+        <main class="products-section">
+            <div id="products-container" class="products-grid">
+                <!-- Skeleton loader cards will be shown here by default -->
+                <div class="skeleton-card">
+                    <div class="skeleton-img"></div>
+                    <div class="skeleton-title"></div>
+                    <div class="skeleton-title short"></div>
+                    <div class="skeleton-btn"></div>
+                </div>
+                <div class="skeleton-card">
+                    <div class="skeleton-img"></div>
+                    <div class="skeleton-title"></div>
+                    <div class="skeleton-title short"></div>
+                    <div class="skeleton-btn"></div>
+                </div>
+                <div class="skeleton-card">
+                    <div class="skeleton-img"></div>
+                    <div class="skeleton-title"></div>
+                    <div class="skeleton-title short"></div>
+                    <div class="skeleton-btn"></div>
+                </div>
+                <div class="skeleton-card">
+                    <div class="skeleton-img"></div>
+                    <div class="skeleton-title"></div>
+                    <div class="skeleton-title short"></div>
+                    <div class="skeleton-btn"></div>
+                </div>
+            </div>
+            
+            <!-- Empty State -->
+            <div id="empty-state" class="empty-state-container" style="display: none;">
+                <div class="empty-state-icon">
+                    <i data-lucide="package-search"></i>
+                </div>
+                <h3>Nenhum produto encontrado</h3>
+                <p>Tente buscar por termos diferentes ou confira as outras recomendações.</p>
+                <button id="reset-search-btn" class="reset-search-btn">Ver Todos os Produtos</button>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="main-footer">
+            <div class="social-links">
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-link-item" aria-label="Instagram">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                </a>
+                <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="social-link-item" aria-label="TikTok">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+                    </svg>
+                </a>
+                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-link-item" aria-label="YouTube">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
+                        <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+                    </svg>
+                </a>
+                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-link-item" aria-label="Facebook">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                    </svg>
+                </a>
+            </div>
+            <p class="copyright">&copy; <span id="year"></span> Talyson Indica. Todos os direitos reservados.</p>
+            <p class="disclaimer">Ao clicar nos botões, você será redirecionado para o site oficial do Mercado Livre.</p>
+        </footer>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast-container" role="alert">
+        <span class="toast-message">Link copiado com sucesso!</span>
+    </div>
+
+    <!-- App Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
